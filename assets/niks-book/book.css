@@ -1,0 +1,218 @@
+.book-content {
+  padding: 22px 16px 40px;
+}
+
+.book-reader {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.book-downloads {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 0;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.book-reader select,
+.book-downloads a {
+  min-height: 44px;
+  color: #f4f0e9;
+  font-size: 14px;
+  text-shadow: 0 1px 5px #000;
+}
+
+.book-reader select {
+  max-width: min(76vw, 300px);
+  padding: 8px 6px;
+  border: 0;
+  border-bottom: 1px solid #ba9a86;
+  border-radius: 0;
+  background-color: transparent;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.book-reader select:hover,
+.book-downloads a:hover {
+  color: #f0c4a7;
+}
+
+.book-reader :is(button, select, a, #book-pages):focus-visible {
+  outline: 2px solid #f0c4a7;
+  outline-offset: 3px;
+}
+
+.book-stage {
+  width: min(100%, 1360px);
+  height: clamp(420px, 85dvh, 960px);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 13px 20px #000a);
+}
+
+#book-pages {
+  width: 100%;
+  height: 100%;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  transform: translateX(var(--book-offset, 0px));
+  transition: transform 650ms ease;
+}
+
+#book-pages .stf__wrapper {
+  height: 100%;
+}
+
+.book-page {
+  overflow: hidden;
+  background: #fff;
+  color: #191510;
+  user-select: none;
+}
+
+.book-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.book-page.--left {
+  box-shadow: inset -8px 0 18px -14px #0009;
+}
+
+.book-page.--right {
+  box-shadow: inset 8px 0 18px -14px #0009;
+}
+
+.book-cover {
+  container-type: inline-size;
+  background: #fdf3da url("cover.png") center / 100% 100% no-repeat;
+}
+
+.book-reader .book-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.book-open::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  width: clamp(36px, 11cqw, 60px);
+  aspect-ratio: 1;
+  border: 2px solid #fff3da;
+  border-radius: 50%;
+  background-color: #e2c29f;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2b20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 58%;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 8px #2b1d1755;
+  transform: translate(30%, -50%);
+  transition: transform 230ms ease-out, background-color 230ms ease-out;
+  pointer-events: none;
+}
+
+.book-open:is(:hover, :focus-visible)::after {
+  background-color: #efd4b4;
+  transform: translate(44%, -50%) scale(1.06);
+}
+
+.book-open:active::after {
+  transform: translate(44%, -50%) scale(.94);
+}
+
+.book-cover-copy {
+  pointer-events: none;
+  position: absolute;
+  top: 71.9%;
+  left: 31%;
+  width: 54%;
+  height: 8.3%;
+  padding: 0;
+  background: #fdf3da;
+  box-shadow: 0 0 5px 3px #fdf3da;
+  color: #080705;
+  font: italic 700 4.65cqw/1.12 Arial, sans-serif;
+  text-align: center;
+}
+
+.book-endpaper {
+  background: #fdf3da;
+}
+
+.book-back {
+  background: #fdf3da;
+  border: 1px solid #b5a286;
+}
+
+.book-downloads a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: #ba9a86;
+  text-underline-offset: 4px;
+}
+
+.book-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 731px) {
+  .book-stage {
+    height: min(calc((100vw - 32px) * 4 / 3), 88dvh);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #book-pages,
+  .book-open::after {
+    transition: none;
+  }
+
+  .book-open:is(:hover, :focus-visible, :active)::after {
+    transform: translate(30%, -50%);
+  }
+}
+
+
+.book-title-page {
+  container-type: inline-size;
+}
+
+.book-title-page > div {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.book-title-page p {
+  margin: 0;
+  font: 400 clamp(15px, 4.4cqw, 28px)/1.4 'Jost', sans-serif;
+}
+
+.book-title-page p:first-child {
+  font-size: clamp(24px, 9cqw, 55px);
+}
