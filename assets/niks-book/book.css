@@ -48,11 +48,88 @@
 }
 
 .book-stage {
+  position: relative;
   width: min(100%, 1360px);
   height: clamp(420px, 85dvh, 960px);
   display: grid;
   place-items: center;
   filter: drop-shadow(0 13px 20px #000a);
+}
+
+.book-fold-hint {
+  --fold-demo-duration: 2.85s;
+  position: absolute;
+  z-index: 1;
+  width: clamp(44px, 9vw, 72px);
+  aspect-ratio: 1;
+  transform: translate(-100%, -100%);
+  pointer-events: none;
+  animation: book-hint-fade var(--fold-demo-duration) both;
+}
+
+.book-fold-hint img,
+.book-fold-paper {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom right;
+  animation: book-corner-lift var(--fold-demo-duration) ease-in-out both;
+}
+
+.book-fold-hint img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: #fff;
+}
+
+.book-fold-paper {
+  clip-path: polygon(100% 0, 0 100%, 18% 18%);
+  background: linear-gradient(135deg, #fff8e9 16%, #e8d8ba 53%, #a28b6e 100%);
+}
+
+.book-fold-hand {
+  position: absolute;
+  right: -16px;
+  bottom: -25px;
+  filter: drop-shadow(0 2px 3px #24170c66);
+  animation: book-hint-hand var(--fold-demo-duration) ease-in-out both;
+}
+
+.book-fold-tap {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 23px;
+  aspect-ratio: 1;
+  border: 2px solid #543a27;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff2d6;
+  animation: book-hint-tap var(--fold-demo-duration) ease-out both;
+}
+
+@keyframes book-hint-fade {
+  0%, 100% { opacity: 0; }
+  16%, 84% { opacity: 1; }
+}
+
+@keyframes book-corner-lift {
+  0%, 30%, 89%, 100% { scale: 0; }
+  56%, 74% { scale: 1; }
+}
+
+@keyframes book-hint-hand {
+  0% { transform: translate(32%, 34%); }
+  22%, 30% { transform: translate(0, 0) scale(.93); }
+  56%, 74% { transform: translate(-83%, -74%) rotate(-12deg); }
+  89% { transform: translate(0, 0); }
+  100% { transform: translate(25%, 20%); }
+}
+
+@keyframes book-hint-tap {
+  0%, 21% { opacity: 0; transform: translate(50%, 50%) scale(.25); }
+  23% { opacity: 1; }
+  39%, 100% { opacity: 0; transform: translate(50%, 50%) scale(1.3); }
 }
 
 #book-pages {

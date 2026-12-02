@@ -1,6 +1,8 @@
 (() => {
   const reader = document.getElementById('book-reader');
   const book = document.getElementById('book-pages');
+  const foldHint = document.getElementById('book-fold-hint');
+  const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
   const downloads = document.getElementById('book-downloads');
   const pdfList = document.getElementById('book-pdf-list');
@@ -80,6 +82,7 @@
   addPage('book-back');
   const last = pages.push(null) - 1;
   let openingCover = false;
+  let showedFoldHint = false;
 
   function centerBook() {
     const current = pageFlip.getCurrentPageIndex();
@@ -89,6 +92,8 @@
       ? bounds.pageWidth / 2 * (current === 0 ? -1 : 1)
       : 0;
     book.style.setProperty('--book-offset', `${offset}px`);
+    foldHint.style.left = `${bounds.left + bounds.width + offset}px`;
+    foldHint.style.top = `${bounds.top + bounds.height}px`;
     if (openingCover) {
       book.style.setProperty('--cover-hinge-x', `${landscape ? bounds.left : 0}px`);
       book.style.setProperty('--cover-hinge-y', `${bounds.top}px`);
@@ -99,6 +104,7 @@
     centerBook();
     const current = pageFlip.getCurrentPageIndex();
     const landscape = pageFlip.getOrientation() === 'landscape';
+    if (current !== 1) foldHint.hidden = true;
     open.tabIndex = current === 0 ? 0 : -1;
     const end = landscape && current > 0 && current < last ? current + 1 : current;
     const visibleSongs = new Set(pages.slice(current, end + 1).filter(Boolean).map(page => page.song));
@@ -145,6 +151,9 @@
 
   reader.hidden = false;
   pageFlip.on('flip', updateControls);
+  foldHint.addEventListener('animationend', event => {
+    if (event.target === foldHint) foldHint.hidden = true;
+  });
   pageFlip.on('changeState', ({ data }) => {
     if (data === 'flipping' && pageFlip.getCurrentPageIndex() === 0) {
       openingCover = true;
@@ -154,6 +163,14 @@
       openingCover = false;
       book.classList.remove('book-opening');
       centerBook();
+    }
+    if (data === 'read' && !showedFoldHint && !reducedMotion.matches && pageFlip.getCurrentPageIndex() === 1) {
+      showedFoldHint = true;
+      const underneath = pageFlip.getOrientation() === 'landscape' ? pages[4] : pages[2];
+      foldPreview.src = underneath.image.src;
+      foldHint.hidden = false;
+    } else if (data === 'flipping' || data === 'user_fold') {
+      foldHint.hidden = true;
     }
   });
   pageFlip.loadFromHTML(book.querySelectorAll('.book-page'));
