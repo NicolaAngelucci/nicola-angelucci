@@ -79,16 +79,26 @@
   }
   addPage('book-back');
   const last = pages.push(null) - 1;
+  let openingCover = false;
 
-  function updateControls() {
+  function centerBook() {
     const current = pageFlip.getCurrentPageIndex();
     const landscape = pageFlip.getOrientation() === 'landscape';
     const bounds = pageFlip.getBoundsRect();
-    const offset = landscape && (current === 0 || current === last)
+    const offset = landscape && !openingCover && (current === 0 || current === last)
       ? bounds.pageWidth / 2 * (current === 0 ? -1 : 1)
       : 0;
     book.style.setProperty('--book-offset', `${offset}px`);
+    if (openingCover) {
+      book.style.setProperty('--cover-hinge-x', `${landscape ? bounds.left : 0}px`);
+      book.style.setProperty('--cover-hinge-y', `${bounds.top}px`);
+    }
+  }
 
+  function updateControls() {
+    centerBook();
+    const current = pageFlip.getCurrentPageIndex();
+    const landscape = pageFlip.getOrientation() === 'landscape';
     open.tabIndex = current === 0 ? 0 : -1;
     const end = landscape && current > 0 && current < last ? current + 1 : current;
     const visibleSongs = new Set(pages.slice(current, end + 1).filter(Boolean).map(page => page.song));
@@ -135,6 +145,17 @@
 
   reader.hidden = false;
   pageFlip.on('flip', updateControls);
+  pageFlip.on('changeState', ({ data }) => {
+    if (data === 'flipping' && pageFlip.getCurrentPageIndex() === 0) {
+      openingCover = true;
+      book.classList.add('book-opening');
+      centerBook();
+    } else if (data === 'read' && openingCover) {
+      openingCover = false;
+      book.classList.remove('book-opening');
+      centerBook();
+    }
+  });
   pageFlip.loadFromHTML(book.querySelectorAll('.book-page'));
   updateControls();
   pdfList.hidden = true;

@@ -64,6 +64,19 @@
   transition: transform 650ms ease;
 }
 
+#book-pages.book-opening {
+  transition-duration: 750ms;
+}
+
+/* StPageFlip draws rigid pages from the container origin during the turn. */
+.book-opening .book-page:not(.--simple) {
+  translate: 0 var(--cover-hinge-y, 0px);
+}
+
+.book-opening .book-title-page.--left:not(.--simple) {
+  translate: var(--cover-hinge-x, 0px) var(--cover-hinge-y, 0px);
+}
+
 #book-pages .stf__wrapper {
   height: 100%;
 }
