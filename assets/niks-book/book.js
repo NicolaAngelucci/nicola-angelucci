@@ -82,7 +82,17 @@
   addPage('book-back');
   const last = pages.push(null) - 1;
   let openingCover = false;
-  let showedFoldHint = false;
+  function updateFoldHint(reading) {
+    const current = pageFlip.getCurrentPageIndex();
+    foldHint.hidden = !reading || current > 1;
+    if (foldHint.hidden) return;
+
+    foldHint.classList.toggle('book-fold-on-cover', current === 0);
+    if (current === 1) {
+      const underneath = pageFlip.getOrientation() === 'landscape' ? pages[4] : pages[2];
+      if (foldPreview.src !== underneath.image.src) foldPreview.src = underneath.image.src;
+    }
+  }
 
   function centerBook() {
     const current = pageFlip.getCurrentPageIndex();
@@ -104,7 +114,7 @@
     centerBook();
     const current = pageFlip.getCurrentPageIndex();
     const landscape = pageFlip.getOrientation() === 'landscape';
-    if (current !== 1) foldHint.hidden = true;
+    updateFoldHint(pageFlip.getState() === 'read');
     open.tabIndex = current === 0 ? 0 : -1;
     const end = landscape && current > 0 && current < last ? current + 1 : current;
     const visibleSongs = new Set(pages.slice(current, end + 1).filter(Boolean).map(page => page.song));
@@ -151,9 +161,6 @@
 
   reader.hidden = false;
   pageFlip.on('flip', updateControls);
-  foldHint.addEventListener('animationend', event => {
-    if (event.target === foldHint) foldHint.hidden = true;
-  });
   pageFlip.on('changeState', ({ data }) => {
     if (data === 'flipping' && pageFlip.getCurrentPageIndex() === 0) {
       openingCover = true;
@@ -164,14 +171,7 @@
       book.classList.remove('book-opening');
       centerBook();
     }
-    if (data === 'read' && !showedFoldHint && !reducedMotion.matches && pageFlip.getCurrentPageIndex() === 1) {
-      showedFoldHint = true;
-      const underneath = pageFlip.getOrientation() === 'landscape' ? pages[4] : pages[2];
-      foldPreview.src = underneath.image.src;
-      foldHint.hidden = false;
-    } else if (data === 'flipping' || data === 'user_fold') {
-      foldHint.hidden = true;
-    }
+    updateFoldHint(data === 'read');
   });
   pageFlip.loadFromHTML(book.querySelectorAll('.book-page'));
   updateControls();

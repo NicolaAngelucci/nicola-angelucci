@@ -64,23 +64,38 @@
   aspect-ratio: 1;
   transform: translate(-100%, -100%);
   pointer-events: none;
-  animation: book-hint-fade var(--fold-demo-duration) both;
 }
 
-.book-fold-hint img,
+.book-fold-under,
 .book-fold-paper {
   position: absolute;
   inset: 0;
   transform-origin: bottom right;
-  animation: book-corner-lift var(--fold-demo-duration) ease-in-out both;
+  animation: book-corner-lift var(--fold-demo-duration) ease-in-out infinite;
 }
 
 .book-fold-hint img {
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.book-fold-under {
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
   background: #fff;
+}
+
+.book-fold-on-cover .book-fold-under {
+  background: #e8dcc5;
+}
+
+.book-fold-on-cover img {
+  visibility: hidden;
+}
+
+.book-fold-on-cover .book-fold-hand {
+  right: -9px;
+  bottom: -16px;
 }
 
 .book-fold-paper {
@@ -93,7 +108,7 @@
   right: -16px;
   bottom: -25px;
   filter: drop-shadow(0 2px 3px #24170c66);
-  animation: book-hint-hand var(--fold-demo-duration) ease-in-out both;
+  animation: book-hint-hand var(--fold-demo-duration) ease-in-out infinite;
 }
 
 .book-fold-tap {
@@ -105,12 +120,7 @@
   border: 2px solid #543a27;
   border-radius: 50%;
   box-shadow: 0 0 0 1px #fff2d6;
-  animation: book-hint-tap var(--fold-demo-duration) ease-out both;
-}
-
-@keyframes book-hint-fade {
-  0%, 100% { opacity: 0; }
-  16%, 84% { opacity: 1; }
+  animation: book-hint-tap var(--fold-demo-duration) ease-out infinite;
 }
 
 @keyframes book-corner-lift {
@@ -119,11 +129,10 @@
 }
 
 @keyframes book-hint-hand {
-  0% { transform: translate(32%, 34%); }
+  0%, 100% { transform: translate(25%, 20%); }
   22%, 30% { transform: translate(0, 0) scale(.93); }
   56%, 74% { transform: translate(-83%, -74%) rotate(-12deg); }
   89% { transform: translate(0, 0); }
-  100% { transform: translate(25%, 20%); }
 }
 
 @keyframes book-hint-tap {
@@ -195,35 +204,6 @@
   background: transparent;
 }
 
-.book-open::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 6%;
-  width: clamp(36px, 11cqw, 60px);
-  aspect-ratio: 1;
-  border: 2px solid #fff3da;
-  border-radius: 50%;
-  background-color: #e2c29f;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2b20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E");
-  background-position: center;
-  background-size: 58%;
-  background-repeat: no-repeat;
-  box-shadow: 0 2px 8px #2b1d1755;
-  transform: translate(30%, -50%);
-  transition: transform 230ms ease-out, background-color 230ms ease-out;
-  pointer-events: none;
-}
-
-.book-open:is(:hover, :focus-visible)::after {
-  background-color: #efd4b4;
-  transform: translate(44%, -50%) scale(1.06);
-}
-
-.book-open:active::after {
-  transform: translate(44%, -50%) scale(.94);
-}
-
 .book-cover-copy {
   pointer-events: none;
   position: absolute;
@@ -275,16 +255,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #book-pages,
-  .book-open::after {
+  .book-fold-hint :is(.book-fold-under, .book-fold-paper, .book-fold-tap) {
+    display: none;
+  }
+
+  .book-fold-hand {
+    animation: none;
+  }
+
+  #book-pages {
     transition: none;
   }
-
-  .book-open:is(:hover, :focus-visible, :active)::after {
-    transform: translate(30%, -50%);
-  }
 }
-
 
 .book-title-page {
   container-type: inline-size;
