@@ -5,10 +5,6 @@
   const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
   const downloads = document.getElementById('book-downloads');
-  const listen = document.getElementById('book-listen');
-  const listenRow = document.getElementById('book-listen-row');
-  const spotifyPlayer = document.getElementById('book-spotify-player');
-  const spotifyClose = document.getElementById('book-spotify-close');
   const pdfList = document.getElementById('book-pdf-list');
   const scores = [...pdfList.querySelectorAll('.score')];
   if (!window.St?.PageFlip || !scores.length) return;
@@ -66,7 +62,7 @@
     const title = score.querySelector('span').textContent;
     const link = score.querySelector('a');
     const pageCount = Number(score.dataset.pages);
-    const song = { title, link, firstPage: pages.length, video: score.dataset.youtube, spotify: score.dataset.spotify };
+    const song = { title, link, firstPage: pages.length };
     index.add(new Option(title, song.firstPage));
 
     for (let number = 1; number <= pageCount; number++) {
@@ -90,58 +86,6 @@
   addPage('book-back');
   const last = pages.push(null) - 1;
   let openingCover = false;
-  let selectedSong;
-  let loadedSong;
-  let playerTrigger;
-  let spotifyFrame;
-
-  function openSpotify(song, trigger) {
-    if (loadedSong !== song) {
-      spotifyFrame?.remove();
-      spotifyFrame = document.createElement('iframe');
-      spotifyFrame.src = `https://open.spotify.com/embed/track/${song.spotify}?theme=0`;
-      spotifyFrame.title = `Spotify player for ${song.title}`;
-      spotifyFrame.allow = 'autoplay; encrypted-media; picture-in-picture';
-      spotifyPlayer.append(spotifyFrame);
-      loadedSong = song;
-    }
-    spotifyPlayer.showPopover();
-    playerTrigger?.setAttribute('aria-expanded', 'false');
-    playerTrigger = trigger;
-    playerTrigger.setAttribute('aria-expanded', 'true');
-  }
-
-  spotifyClose.addEventListener('click', () => {
-    spotifyPlayer.hidePopover();
-    spotifyFrame?.remove();
-    spotifyFrame = undefined;
-    loadedSong = undefined;
-    playerTrigger?.setAttribute('aria-expanded', 'false');
-    (playerTrigger?.isConnected ? playerTrigger : book).focus({ preventScroll: true });
-    playerTrigger = undefined;
-  });
-
-  function updateListenButtons(visibleSongs) {
-    const rows = [...visibleSongs].map(song => {
-      if (!song.listenRow) {
-        const row = listenRow.content.firstElementChild.cloneNode(true);
-        const button = row.querySelector('button');
-        const title = row.querySelector('a');
-        button.setAttribute('aria-label', `Open Spotify player for ${song.title}`);
-        button.addEventListener('click', () => openSpotify(song, button));
-        title.textContent = song.title;
-        title.href = song.video ? `https://www.youtube.com/watch?v=${song.video}`
-          : `https://open.spotify.com/track/${song.spotify}`;
-        song.listenRow = row;
-      }
-      return song.listenRow;
-    });
-    if (listen.children.length !== rows.length || rows.some((row, i) => row !== listen.children[i])) {
-      listen.replaceChildren(...rows);
-    }
-    listen.hidden = rows.length === 0;
-  }
-
   function updateFoldHint(reading) {
     const current = pageFlip.getCurrentPageIndex();
     foldHint.hidden = !reading || current > 1;
@@ -174,9 +118,7 @@
     open.tabIndex = current === 0 ? 0 : -1;
     const end = landscape && current > 0 && current < last ? current + 1 : current;
     const visibleSongs = new Set(pages.slice(current, end + 1).filter(Boolean).map(page => page.song));
-    const preferredSong = visibleSongs.has(selectedSong) ? selectedSong : visibleSongs.values().next().value;
-    index.value = preferredSong?.firstPage ?? 0;
-    updateListenButtons(visibleSongs);
+    index.value = visibleSongs.values().next().value?.firstPage ?? 0;
     downloads.replaceChildren(...[...visibleSongs].map(({ title, link }) => {
       const download = link.cloneNode();
       download.textContent = `Download PDF · ${title}`;
@@ -224,10 +166,7 @@
   });
   coverEdge.addEventListener('pointercancel', () => { coverTap = null; });
   index.addEventListener('change', () => {
-    if (index.value === '0') return;
-    const page = Number(index.value);
-    selectedSong = pages[page].song;
-    pageFlip.turnToPage(page);
+    if (index.value !== '0') pageFlip.turnToPage(Number(index.value));
   });
 
   document.addEventListener('keydown', event => {
