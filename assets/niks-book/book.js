@@ -43,8 +43,12 @@
   subtitle.append(`${scores.length} original songs by`, document.createElement('br'), 'Nicola Angelucci');
   open.append(subtitle);
   cover.append(open);
+  // StPageFlip reserves button events for clicks. Its page surface handles dragging.
+  const coverEdge = document.createElement('span');
+  coverEdge.className = 'book-cover-edge';
+  coverEdge.setAttribute('aria-hidden', 'true');
+  cover.append(coverEdge);
   const insideCover = addPage('book-endpaper book-title-page');
-  insideCover.dataset.density = 'hard';
   const innerTitle = document.createElement('p');
   innerTitle.textContent = "Nik's Book";
   const author = document.createElement('p');
@@ -104,10 +108,6 @@
     book.style.setProperty('--book-offset', `${offset}px`);
     foldHint.style.left = `${bounds.left + bounds.width + offset}px`;
     foldHint.style.top = `${bounds.top + bounds.height}px`;
-    if (openingCover) {
-      book.style.setProperty('--cover-hinge-x', `${landscape ? bounds.left : 0}px`);
-      book.style.setProperty('--cover-hinge-y', `${bounds.top}px`);
-    }
   }
 
   function updateControls() {
@@ -147,6 +147,24 @@
     book.focus({ preventScroll: true });
     turn(1);
   });
+
+  let coverTap = null;
+  coverEdge.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      coverTap = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  });
+  coverEdge.addEventListener('pointerup', event => {
+    if (coverTap?.id !== event.pointerId) return;
+    const distance = Math.hypot(event.clientX - coverTap.x, event.clientY - coverTap.y);
+    coverTap = null;
+    if (distance <= 5) {
+      setTimeout(() => {
+        if (pageFlip.getCurrentPageIndex() === 0 && pageFlip.getState() === 'read') turn(1);
+      }, 0);
+    }
+  });
+  coverEdge.addEventListener('pointercancel', () => { coverTap = null; });
   index.addEventListener('change', () => {
     if (index.value !== '0') pageFlip.turnToPage(Number(index.value));
   });
@@ -174,6 +192,8 @@
     updateFoldHint(data === 'read');
   });
   pageFlip.loadFromHTML(book.querySelectorAll('.book-page'));
+  // Keep the front cover as a single page, with the same flexible rendering as the sheets.
+  pageFlip.getPage(0).setDensity('soft');
   updateControls();
   pdfList.hidden = true;
 
