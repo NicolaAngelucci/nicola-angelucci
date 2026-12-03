@@ -154,6 +154,10 @@
   transition-duration: 750ms;
 }
 
+#book-pages:not(.book-positioned) {
+  transition: none;
+}
+
 #book-pages .stf__wrapper {
   height: 100%;
 }
@@ -251,7 +255,7 @@
 
 @media (max-width: 731px) {
   .book-stage {
-    height: min(calc((100vw - 32px) * 4 / 3), 88dvh);
+    height: min(105vw, 88dvh);
   }
 
 }

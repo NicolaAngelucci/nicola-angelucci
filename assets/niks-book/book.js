@@ -102,9 +102,10 @@
     const current = pageFlip.getCurrentPageIndex();
     const landscape = pageFlip.getOrientation() === 'landscape';
     const bounds = pageFlip.getBoundsRect();
-    const offset = landscape && !openingCover && (current === 0 || current === last)
-      ? bounds.pageWidth / 2 * (current === 0 ? -1 : 1)
-      : 0;
+    const closed = current === 0 && !openingCover;
+    const coverShift = Math.min(book.clientWidth * 0.19, (book.clientWidth - bounds.pageWidth) / 2);
+    const singlePageOffset = landscape ? bounds.pageWidth / 2 : 0;
+    const offset = closed ? -singlePageOffset - coverShift : current === last ? singlePageOffset : 0;
     book.style.setProperty('--book-offset', `${offset}px`);
     foldHint.style.left = `${bounds.left + bounds.width + offset}px`;
     foldHint.style.top = `${bounds.top + bounds.height}px`;
@@ -195,6 +196,9 @@
   // Keep the front cover as a single page, with the same flexible rendering as the sheets.
   pageFlip.getPage(0).setDensity('soft');
   updateControls();
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => book.classList.add('book-positioned'));
+  });
   pdfList.hidden = true;
 
   new ResizeObserver(() => {
