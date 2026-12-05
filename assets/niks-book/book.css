@@ -280,7 +280,7 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  color: #79746e;
+  color: #282520;
   pointer-events: auto;
 }
 
@@ -309,22 +309,22 @@
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid rgb(121 116 110 / 32%);
+  border: 1px solid rgb(121 116 110 / 65%);
   border-radius: 50%;
   pointer-events: none;
 }
 
-.book-page-download:hover::after,
-.book-page-download:focus-visible::after {
-  border-color: rgb(121 116 110 / 65%);
-}
+@media (hover: hover) {
+  .book-page-download:hover {
+    color: #080705;
+  }
 
-.book-page-download:hover {
-  color: #282520;
+  .book-page-download:hover::after {
+    border-color: #514840;
+  }
 }
 
 #book-page-downloads .book-page-download:focus-visible {
-  color: #282520;
   outline: 1px solid #79746e;
   outline-offset: -5px;
   border-radius: 4px;
