@@ -290,6 +290,18 @@
   transform: translateX(-100%);
 }
 
+@media (min-width: 732px) and (hover: hover) and (pointer: fine) {
+  .book-page-download-opposite[data-side="left"] {
+    left: calc(var(--first-page-edge) + var(--score-page-width) - 6px);
+    transform: translateX(-100%);
+  }
+
+  .book-page-download-opposite[data-side="right"] {
+    left: calc(var(--last-page-edge) - var(--score-page-width) + 6px);
+    transform: none;
+  }
+}
+
 .book-page-download::after {
   content: "";
   position: absolute;

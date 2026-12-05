@@ -62,7 +62,7 @@
     const title = score.querySelector('span').textContent;
     const link = score.querySelector('a');
     const pageCount = Number(score.dataset.pages);
-    const song = { title, link, firstPage: pages.length };
+    const song = { title, link, firstPage: pages.length, desktopDownloadOpposite: score.hasAttribute('data-desktop-download-opposite') };
     index.add(new Option(title, song.firstPage));
 
     for (let number = 1; number <= pageCount; number++) {
@@ -136,6 +136,7 @@
       link.setAttribute('aria-label', `Download PDF: ${page.song.title}`);
       link.title = page.song.title;
       link.dataset.side = landscape && side === 0 ? 'left' : 'right';
+      link.classList.toggle('book-page-download-opposite', page.song.desktopDownloadOpposite);
       return [link];
     }));
     pageDownloads.hidden = pageFlip.getState() !== 'read';
