@@ -4,6 +4,8 @@
   const foldHint = document.getElementById('book-fold-hint');
   const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
+  const indexPlaceholder = index.options[0];
+  const compactIndex = matchMedia('(max-width: 731px)');
   const downloads = document.getElementById('book-downloads');
   const pdfList = document.getElementById('book-pdf-list');
   const scores = [...pdfList.querySelectorAll('.score')];
@@ -107,7 +109,11 @@
     const singlePageOffset = landscape ? bounds.pageWidth / 2 : 0;
     const offset = closed ? -singlePageOffset - coverShift : current === last ? singlePageOffset : 0;
     book.style.setProperty('--book-offset', `${offset}px`);
-    foldHint.style.left = `${bounds.left + bounds.width + offset}px`;
+    const rightEdge = bounds.left + bounds.width + offset;
+    foldHint.style.left = `${rightEdge}px`;
+    index.style.left = `${rightEdge - (landscape && current === last ? bounds.pageWidth : 0)}px`;
+    index.style.top = `${bounds.top}px`;
+    indexPlaceholder.textContent = compactIndex.matches ? 'Index' : 'Song Index';
     foldHint.style.top = `${bounds.top + bounds.height}px`;
   }
 
@@ -166,6 +172,9 @@
     }
   });
   coverEdge.addEventListener('pointercancel', () => { coverTap = null; });
+  index.addEventListener('pointerdown', () => index.classList.add('index-pointer-focus'));
+  index.addEventListener('keydown', () => index.classList.remove('index-pointer-focus'));
+  index.addEventListener('blur', () => index.classList.remove('index-pointer-focus'));
   index.addEventListener('change', () => {
     if (index.value !== '0') pageFlip.turnToPage(Number(index.value));
   });

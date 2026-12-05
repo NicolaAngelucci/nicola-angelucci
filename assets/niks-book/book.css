@@ -26,7 +26,7 @@
   text-shadow: 0 1px 5px #000;
 }
 
-.book-reader select {
+#book-contents {
   max-width: min(76vw, 300px);
   padding: 8px 6px;
   border: 0;
@@ -37,23 +37,56 @@
   cursor: pointer;
 }
 
-.book-reader select:hover,
+#book-contents:hover,
 .book-downloads a:hover {
   color: #f0c4a7;
 }
 
-.book-reader :is(button, select, a, #book-pages):focus-visible {
+#book-contents:focus-visible {
+  outline: 2px solid #e8e4de;
+  outline-offset: 3px;
+}
+
+#book-contents.index-pointer-focus:focus {
+  outline: none;
+}
+
+.book-reader :is(button, a, #book-pages):focus-visible {
   outline: 2px solid #f0c4a7;
   outline-offset: 3px;
 }
 
 .book-stage {
+  --book-index-width: 154px;
+  --book-index-gap: 12px;
   position: relative;
-  width: min(100%, 1360px);
+  width: min(calc(100% - 2 * (var(--book-index-width) + var(--book-index-gap))), 1360px);
   height: clamp(420px, 85dvh, 960px);
   display: grid;
   place-items: center;
   filter: drop-shadow(0 13px 20px #000a);
+}
+
+#book-contents {
+  position: absolute;
+  z-index: 2;
+  width: var(--book-index-width);
+  margin-left: var(--book-index-gap);
+}
+
+@media (max-width: 900px) {
+  .book-stage {
+    --book-index-width: 96px;
+    --book-index-gap: 8px;
+  }
+}
+
+.book-stage:has(#book-pages.book-positioned) #book-contents {
+  transition: left 650ms ease;
+}
+
+.book-stage:has(#book-pages.book-opening) #book-contents {
+  transition-duration: 750ms;
 }
 
 .book-fold-hint {
@@ -255,12 +288,23 @@
 
 @media (max-width: 731px) {
   .book-stage {
+    --book-index-width: 64px;
+    --book-index-gap: 6px;
     height: min(105vw, 88dvh);
+  }
+
+  #book-contents {
+    font-size: 13px;
+    padding-inline: 1px;
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .book-stage:has(#book-pages.book-positioned) #book-contents {
+    transition: none;
+  }
+
   .book-fold-hint :is(.book-fold-under, .book-fold-paper, .book-fold-tap) {
     display: none;
   }
