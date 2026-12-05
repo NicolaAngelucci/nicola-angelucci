@@ -53,10 +53,8 @@
   const insideCover = addPage('book-endpaper book-title-page');
   const innerTitle = document.createElement('p');
   innerTitle.textContent = "Nik's Book";
-  const author = document.createElement('p');
-  author.textContent = 'Nicola Angelucci';
   const titlePage = document.createElement('div');
-  titlePage.append(innerTitle, author);
+  titlePage.append(innerTitle);
   insideCover.append(titlePage);
 
   const pages = [null, null];
