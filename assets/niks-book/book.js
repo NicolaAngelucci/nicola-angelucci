@@ -73,7 +73,7 @@
       image.loading = 'lazy';
       image.decoding = 'async';
       image.draggable = false;
-      image.src = `../assets/niks-book/score-${scoreNumber}-${pageNumber}.jpg`;
+      image.src = `../assets/niks-book/score-${scoreNumber}-${pageNumber}.jpg${link.search}`;
       addPage().append(image);
       pages.push({ song, image });
     }
