@@ -4,7 +4,8 @@
   const foldHint = document.getElementById('book-fold-hint');
   const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
-  const downloads = document.getElementById('book-downloads');
+  const songControls = document.getElementById('book-song-controls');
+  const download = document.getElementById('book-download');
   const pdfList = document.getElementById('book-pdf-list');
   const scores = [...pdfList.querySelectorAll('.score')];
   if (!window.St?.PageFlip || !scores.length) return;
@@ -109,8 +110,8 @@
     book.style.setProperty('--book-offset', `${offset}px`);
     const rightEdge = bounds.left + bounds.width + offset;
     foldHint.style.left = `${rightEdge}px`;
-    index.style.left = `${rightEdge - (landscape && current === last ? bounds.pageWidth : 0)}px`;
-    index.style.top = `${bounds.top}px`;
+    songControls.style.left = `${rightEdge - (landscape && current === last ? bounds.pageWidth : 0)}px`;
+    songControls.style.top = `${bounds.top}px`;
     foldHint.style.top = `${bounds.top + bounds.height}px`;
   }
 
@@ -122,12 +123,16 @@
     open.tabIndex = current === 0 ? 0 : -1;
     const end = landscape && current > 0 && current < last ? current + 1 : current;
     const visibleSongs = new Set(pages.slice(current, end + 1).filter(Boolean).map(page => page.song));
-    index.value = visibleSongs.values().next().value?.firstPage ?? 0;
-    downloads.replaceChildren(...[...visibleSongs].map(({ title, link }) => {
-      const download = link.cloneNode();
-      download.textContent = `Download PDF · ${title}`;
-      return download;
-    }));
+    const previousSong = pages[Number(index.value)]?.song;
+    const selectedSong = visibleSongs.has(previousSong) ? previousSong : visibleSongs.values().next().value;
+    index.value = selectedSong?.firstPage ?? 0;
+    download.hidden = !selectedSong;
+    if (selectedSong) {
+      download.href = selectedSong.link.href;
+      download.setAttribute('aria-label', `Download PDF: ${selectedSong.title}`);
+    } else {
+      download.removeAttribute('href');
+    }
     for (const page of pages.slice(Math.max(0, current - 2), end + 3)) {
       if (page) page.image.loading = 'eager';
     }
@@ -174,6 +179,7 @@
   index.addEventListener('blur', () => index.classList.remove('index-pointer-focus'));
   index.addEventListener('change', () => {
     if (index.value !== '0') pageFlip.turnToPage(Number(index.value));
+    updateControls();
   });
 
   document.addEventListener('keydown', event => {
