@@ -5,7 +5,6 @@
   const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
   const songControls = document.getElementById('book-song-controls');
-  const mobileDownloads = document.getElementById('book-downloads');
   const pageDownloads = document.getElementById('book-page-downloads');
   const downloadTemplate = document.getElementById('book-page-download-template');
   const pdfList = document.getElementById('book-pdf-list');
@@ -141,11 +140,6 @@
       return [link];
     }));
     pageDownloads.hidden = pageFlip.getState() !== 'read';
-    mobileDownloads.replaceChildren(...[...visibleSongs].map(({ title, link }) => {
-      const mobileLink = link.cloneNode();
-      mobileLink.textContent = `Download PDF · ${title}`;
-      return mobileLink;
-    }));
     for (const page of pages.slice(Math.max(0, current - 2), end + 3)) {
       if (page) page.image.loading = 'eager';
     }

@@ -8,8 +8,7 @@
   gap: 12px;
 }
 
-.book-reader select,
-.book-downloads a {
+.book-reader select {
   min-height: 44px;
   color: #f4f0e9;
   font-size: 14px;
@@ -27,8 +26,7 @@
   cursor: pointer;
 }
 
-#book-contents:hover,
-.book-downloads a:hover {
+#book-contents:hover {
   color: #f0c4a7;
 }
 
@@ -317,10 +315,6 @@
   border-radius: 4px;
 }
 
-.book-downloads {
-  display: none;
-}
-
 .book-sr-only {
   position: absolute;
   width: 1px;
@@ -331,27 +325,14 @@
 }
 
 @media (max-width: 731px) {
-  #book-page-downloads {
-    display: none;
+  .book-page-download {
+    top: var(--score-top);
+    width: 44px;
+    height: 44px;
   }
 
-  .book-downloads {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    column-gap: 22px;
-    flex-wrap: wrap;
-    max-width: 100%;
-  }
-
-  .book-downloads a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    text-decoration: underline;
-    text-decoration-color: #ba9a86;
-    text-underline-offset: 4px;
+  .book-page-download::after {
+    inset: 9px;
   }
 
   .book-stage {
