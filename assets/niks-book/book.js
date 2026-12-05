@@ -6,6 +6,7 @@
   const index = document.getElementById('book-contents');
   const songControls = document.getElementById('book-song-controls');
   const download = document.getElementById('book-download');
+  const mobileDownloads = document.getElementById('book-downloads');
   const pdfList = document.getElementById('book-pdf-list');
   const scores = [...pdfList.querySelectorAll('.score')];
   if (!window.St?.PageFlip || !scores.length) return;
@@ -133,6 +134,11 @@
     } else {
       download.removeAttribute('href');
     }
+    mobileDownloads.replaceChildren(...[...visibleSongs].map(({ title, link }) => {
+      const mobileLink = link.cloneNode();
+      mobileLink.textContent = `Download PDF · ${title}`;
+      return mobileLink;
+    }));
     for (const page of pages.slice(Math.max(0, current - 2), end + 3)) {
       if (page) page.image.loading = 'eager';
     }

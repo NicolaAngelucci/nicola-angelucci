@@ -9,7 +9,8 @@
 }
 
 .book-reader select,
-#book-download {
+#book-download,
+.book-downloads a {
   min-height: 44px;
   color: #f4f0e9;
   font-size: 14px;
@@ -28,7 +29,8 @@
 }
 
 #book-contents:hover,
-#book-download:hover {
+#book-download:hover,
+.book-downloads a:hover {
   color: #f0c4a7;
 }
 
@@ -272,6 +274,10 @@
   border-radius: 4px;
 }
 
+.book-downloads {
+  display: none;
+}
+
 .book-sr-only {
   position: absolute;
   width: 1px;
@@ -282,6 +288,29 @@
 }
 
 @media (max-width: 731px) {
+  #book-download {
+    display: none;
+  }
+
+  .book-downloads {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 22px;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .book-downloads a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-color: #ba9a86;
+    text-underline-offset: 4px;
+  }
+
   .book-stage {
     width: 100%;
     height: auto;
