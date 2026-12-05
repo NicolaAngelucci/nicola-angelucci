@@ -42,7 +42,7 @@
   open.setAttribute('aria-label', "Open Nik's Book");
   const subtitle = document.createElement('span');
   subtitle.className = 'book-cover-copy';
-  subtitle.append(`${scores.length} original songs by`, document.createElement('br'), 'Nicola Angelucci');
+  subtitle.textContent = `${scores.length} published original songs`;
   open.append(subtitle);
   cover.append(open);
   // StPageFlip reserves button events for clicks. Its page surface handles dragging.

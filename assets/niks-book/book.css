@@ -245,8 +245,11 @@
   background: #fdf3da;
   box-shadow: 0 0 5px 3px #fdf3da;
   color: #080705;
-  font: italic 700 4.65cqw/1.12 Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  font: italic 700 3.65cqw/1.12 Arial, sans-serif;
   text-align: center;
+  white-space: nowrap;
 }
 
 .book-endpaper {
