@@ -5,8 +5,9 @@
   const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
   const songControls = document.getElementById('book-song-controls');
-  const download = document.getElementById('book-download');
   const mobileDownloads = document.getElementById('book-downloads');
+  const pageDownloads = document.getElementById('book-page-downloads');
+  const downloadTemplate = document.getElementById('book-page-download-template');
   const pdfList = document.getElementById('book-pdf-list');
   const scores = [...pdfList.querySelectorAll('.score')];
   if (!window.St?.PageFlip || !scores.length) return;
@@ -110,6 +111,9 @@
     const offset = closed ? -singlePageOffset - coverShift : current === last ? singlePageOffset : 0;
     book.style.setProperty('--book-offset', `${offset}px`);
     const rightEdge = bounds.left + bounds.width + offset;
+    pageDownloads.style.setProperty('--first-page-edge', `${bounds.left + offset}px`);
+    pageDownloads.style.setProperty('--last-page-edge', `${rightEdge}px`);
+    pageDownloads.style.setProperty('--score-top', `${bounds.top}px`);
     foldHint.style.left = `${rightEdge}px`;
     songControls.style.left = `${rightEdge - (landscape && current === last ? bounds.pageWidth : 0)}px`;
     songControls.style.top = `${bounds.top}px`;
@@ -127,13 +131,16 @@
     const previousSong = pages[Number(index.value)]?.song;
     const selectedSong = visibleSongs.has(previousSong) ? previousSong : visibleSongs.values().next().value;
     index.value = selectedSong?.firstPage ?? 0;
-    download.hidden = !selectedSong;
-    if (selectedSong) {
-      download.href = selectedSong.link.href;
-      download.setAttribute('aria-label', `Download PDF: ${selectedSong.title}`);
-    } else {
-      download.removeAttribute('href');
-    }
+    pageDownloads.replaceChildren(...pages.slice(current, end + 1).flatMap((page, side) => {
+      if (!page) return [];
+      const link = downloadTemplate.content.firstElementChild.cloneNode(true);
+      link.href = page.song.link.href;
+      link.setAttribute('aria-label', `Download PDF: ${page.song.title}`);
+      link.title = page.song.title;
+      link.dataset.side = landscape && side === 0 ? 'left' : 'right';
+      return [link];
+    }));
+    pageDownloads.hidden = pageFlip.getState() !== 'read';
     mobileDownloads.replaceChildren(...[...visibleSongs].map(({ title, link }) => {
       const mobileLink = link.cloneNode();
       mobileLink.textContent = `Download PDF · ${title}`;
@@ -208,6 +215,7 @@
       book.classList.remove('book-opening');
       centerBook();
     }
+    pageDownloads.hidden = data !== 'read';
     updateFoldHint(data === 'read');
   });
   pageFlip.loadFromHTML(book.querySelectorAll('.book-page'));
