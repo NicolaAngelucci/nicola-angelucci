@@ -288,14 +288,21 @@
 
 @media (max-width: 731px) {
   .book-stage {
-    --book-index-width: 64px;
-    --book-index-gap: 6px;
-    height: min(105vw, 88dvh);
+    width: 100%;
+    height: auto;
+    grid-template-rows: min(calc((100vw - 32px) * 4 / 3), 88dvh) auto;
+    row-gap: 12px;
+  }
+
+  #book-pages {
+    grid-row: 1;
   }
 
   #book-contents {
-    font-size: 13px;
-    padding-inline: 1px;
+    position: static;
+    grid-row: 2;
+    width: auto;
+    margin-left: 0;
   }
 
 }

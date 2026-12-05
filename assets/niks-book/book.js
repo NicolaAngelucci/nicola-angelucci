@@ -4,8 +4,6 @@
   const foldHint = document.getElementById('book-fold-hint');
   const foldPreview = foldHint.querySelector('img');
   const index = document.getElementById('book-contents');
-  const indexPlaceholder = index.options[0];
-  const compactIndex = matchMedia('(max-width: 731px)');
   const downloads = document.getElementById('book-downloads');
   const pdfList = document.getElementById('book-pdf-list');
   const scores = [...pdfList.querySelectorAll('.score')];
@@ -113,7 +111,6 @@
     foldHint.style.left = `${rightEdge}px`;
     index.style.left = `${rightEdge - (landscape && current === last ? bounds.pageWidth : 0)}px`;
     index.style.top = `${bounds.top}px`;
-    indexPlaceholder.textContent = compactIndex.matches ? 'Index' : 'Song Index';
     foldHint.style.top = `${bounds.top + bounds.height}px`;
   }
 
