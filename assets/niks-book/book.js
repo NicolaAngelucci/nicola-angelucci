@@ -134,7 +134,7 @@
       const link = downloadTemplate.content.firstElementChild.cloneNode(true);
       link.href = page.song.link.href;
       link.setAttribute('aria-label', `Download PDF: ${page.song.title}`);
-      link.title = page.song.title;
+      link.title = 'Download PDF';
       link.dataset.side = landscape && side === 0 ? 'left' : 'right';
       link.classList.toggle('book-page-download-opposite', page.song.desktopDownloadOpposite);
       return [link];
