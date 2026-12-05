@@ -332,7 +332,17 @@
   }
 
   .book-page-download::after {
-    inset: 9px;
+    inset: 11px;
+  }
+
+  .book-page-download svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .book-page-download[data-side="right"] {
+    left: calc(var(--last-page-edge) - var(--score-page-width) + 6px);
+    transform: none;
   }
 
   .book-stage {

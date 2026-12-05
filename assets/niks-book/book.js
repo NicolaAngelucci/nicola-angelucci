@@ -110,6 +110,7 @@
     const rightEdge = bounds.left + bounds.width + offset;
     pageDownloads.style.setProperty('--first-page-edge', `${bounds.left + offset}px`);
     pageDownloads.style.setProperty('--last-page-edge', `${rightEdge}px`);
+    pageDownloads.style.setProperty('--score-page-width', `${bounds.pageWidth}px`);
     pageDownloads.style.setProperty('--score-top', `${bounds.top}px`);
     foldHint.style.left = `${rightEdge}px`;
     songControls.style.left = `${rightEdge - (landscape && current === last ? bounds.pageWidth : 0)}px`;
